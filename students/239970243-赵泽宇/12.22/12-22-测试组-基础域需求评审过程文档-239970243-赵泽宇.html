@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/22 测试组 · 基础数据与权限域需求评审过程文档</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --line:#e2e8f0; --ink:#1e293b; --muted:#64748b;
+    --blue:#2563eb; --blue-bg:#eff6ff; --amber:#b45309; --amber-bg:#fffbeb;
+    --green:#15803d; --green-bg:#f0fdf4; --violet:#7c3aed; --violet-bg:#f5f3ff;
+    --rose:#be123c; --rose-bg:#fff1f2;
+    --shadow:0 2px 12px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+  header{background:linear-gradient(120deg,#6d28d9,#7c3aed 55%,#4f46e5);color:#fff;padding:28px 32px}
+  header h1{margin:0;font-size:24px}
+  header p{margin:8px 0 0;opacity:.93;font-size:14px}
+  .badges{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:4px 12px;border-radius:999px;font-size:12.5px}
+  main{max-width:1200px;margin:22px auto;padding:0 18px}
+  nav{position:sticky;top:0;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:20px;box-shadow:var(--shadow);display:flex;gap:6px;flex-wrap:wrap}
+  nav a{color:var(--violet);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:8px}
+  nav a:hover{background:var(--violet-bg)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-bottom:22px;box-shadow:var(--shadow)}
+  h2{font-size:19px;margin:0 0 4px;color:#5b21b6;border-left:5px solid var(--violet);padding-left:12px}
+  h3{font-size:15.5px;margin:20px 0 6px;color:#1e40af}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--blue-bg);color:#1e40af;font-weight:600}
+  tr:nth-child(even) td{background:#fafbfd}
+  .ok{color:var(--green);font-weight:700}
+  .warn{color:var(--amber);font-weight:700}
+  .tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .t-demo{background:var(--amber-bg);color:var(--amber)}
+  .t-doc{background:#f1f5f9;color:#475569}
+  .t-p0{background:var(--rose-bg);color:var(--rose)}
+  .t-p1{background:var(--amber-bg);color:var(--amber)}
+  .note{border-radius:10px;padding:11px 15px;margin:12px 0;font-size:13.5px}
+  .note.blue{background:var(--blue-bg);border-left:4px solid var(--blue)}
+  .note.amber{background:var(--amber-bg);border-left:4px solid var(--amber)}
+  .note.violet{background:var(--violet-bg);border-left:4px solid var(--violet)}
+  .note.green{background:var(--green-bg);border-left:4px solid var(--green)}
+  .note b{color:#1e40af}
+  code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;color:#0f172a}
+  ul{margin:6px 0;padding-left:20px}
+  li{margin:4px 0}
+  .id{color:var(--violet);font-weight:700}
+  .small{font-size:12px;color:var(--muted)}
+  @media print{body{background:#fff} header{background:#6d28d9 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} nav{display:none} section{box-shadow:none;break-inside:avoid} table{break-inside:auto} tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>12/22（周二）测试组 · 基础数据与权限域需求评审过程文档</h1>
+  <p>软件综合项目实训（测试方向）· 课程代码 20251074 ｜ 角色扮演第①场 ｜ 学号 239970243 · 赵泽宇（测试角色）</p>
+  <div class="badges">
+    <span class="badge">评审范围：SYS-01~05、ORG-01~05（10 个模块）</span>
+    <span class="badge">可 demo 5 个 · 无界面 5 个</span>
+    <span class="badge">路由基准：/bussiness/paper</span>
+    <span class="badge">需求基准：含用例格式的开发需求文档</span>
+  </div>
+</header>
+<main>
+<nav>
+  <a href="#s1">一、今日任务与完成总览</a>
+  <a href="#s2">二、路由页面核验记录</a>
+  <a href="#s3">三、模块演示记录</a>
+  <a href="#s4">四、测试视角需求问题单</a>
+  <a href="#s5">五、多视角需求问题清单</a>
+  <a href="#s6">六、需求说明（完善版·基础域）</a>
+  <a href="#s7">七、待确认项回执</a>
+  <a href="#s8">八、过程记录与归档</a>
+</nav>
+
+<section id="s1">
+  <h2>一、今日任务与完成情况总览</h2>
+  <p class="sub">依据《三天后续工作计划》12/22（第①场·基础数据域）与《项目实施进度与过程文件填写说明》，测试角色当天需完成 3 项任务，产出如下。</p>
+  <table>
+    <tr><th style="width:6%">序</th><th style="width:30%">今日任务</th><th style="width:8%">优先级</th><th style="width:26%">预期产出</th><th style="width:30%">本文档对应章节</th></tr>
+    <tr><td>1</td><td>核验问卷管理路由 <code>/bussiness/paper</code> 可访问、页面字段与接口正常</td><td><span class="tag t-p0">P0</span></td><td>路由页面核验记录</td><td>二、路由页面核验记录</td></tr>
+    <tr><td>2</td><td>基础数据模块需求评审（角色扮演第①场）——测试视角</td><td><span class="tag t-p0">P0</span></td><td>测试视角需求问题单、多视角问题清单</td><td>四、五</td></tr>
+    <tr><td>3</td><td>据评审意见完善需求细节 + 归档当天过程文档</td><td><span class="tag t-p1">P1</span></td><td>需求说明（完善版·基础域）、过程记录</td><td>六、七、八</td></tr>
+  </table>
+  <div class="note green"><b>完成状态：</b>三项均已产出。<b>路由核验</b>通过（HTTP 200，问卷接口返回 7 条数据）；<b>10 个模块</b>逐条完成测试视角评审，共提出 <b id="cnt-issues">15</b> 条需求问题；<b>完善版需求</b>与<b>待确认项回执</b>已成文。其中编号歧义（4.1.5 重复）、逾期判定阈值、默认密码规则等为需重点回执的待确认项。</div>
+  <div class="note violet"><b>测试角色定位：</b>从“<b>能不能验证</b>”角度评需求——关注验收标准、判定口径、异常场景、数据准备；可 demo 模块按现场现象核对判定口径，无界面模块对着需求文档逐条问验收标准/异常/数据准备。按老师要求，另补一条产品视角与一条开发视角问题（见第五章）。会后由测试牵头汇总三方问题单、完善需求，待确认项次日（12/23）回执。</div>
+</section>
+
+<section id="s2">
+  <h2>二、路由页面核验记录（P0）</h2>
+  <p class="sub">核验对象：问卷管理路由 <code>/bussiness/paper</code>（对应 FOL-03 调查问卷管理，课次 9“随访问卷”）。核验环境：已部署系统 localhost:8091（nginx 前端）+ localhost:8080（Spring Boot 后端）+ MySQL stoma 库。</p>
+  <table>
+    <tr><th style="width:24%">核验项</th><th style="width:14%">方法/地址</th><th style="width:16%">实际结果</th><th style="width:10%">结论</th><th style="width:36%">说明</th></tr>
+    <tr><td>问卷路由可达</td><td><code>GET /bussiness/paper</code></td><td>HTTP 200</td><td class="ok">通过</td><td>SPA 单页应用 history 路由，nginx <code>try_files</code> 回退到 index.html；返回 200 说明路由可加载，页面字段由前端渲染，需进入页面二次核对。</td></tr>
+    <tr><td>前端首页可访问</td><td><code>GET /</code></td><td>HTTP 200</td><td class="ok">通过</td><td>页面标题“造口手术后台管理系统”，dist 静态资源由 nginx 正常托管。</td></tr>
+    <tr><td>接口代理链路</td><td><code>GET /api/v2/api-docs</code></td><td>HTTP 200</td><td class="ok">通过</td><td>nginx <code>/api/</code> 正确代理到后端 8080，共暴露 156 个接口。</td></tr>
+    <tr><td>登录接口</td><td><code>POST /baseUserInfo/login</code></td><td>success=true，返回 JWT</td><td class="ok">通过</td><td>账号 15088889999 / 密码 123456，登录类型 010002，token 正常签发。</td></tr>
+    <tr><td>问卷模板列表接口</td><td><code>POST /recordTemplate/queryTemplateByPage</code></td><td>success=true，totalCount=7</td><td class="ok">通过</td><td>返回问卷列表，字段 <code>id / title / desc / type / nurseName</code> 齐全，样例“OAI-20量表”。“问卷名称/类型/创建人”三项与需求描述一致。</td></tr>
+    <tr><td>问卷题目接口</td><td><code>POST /recordProblem/all</code></td><td>可达，需 body 参数</td><td class="warn">部分通过</td><td>接口要求 body 传 <code>currentPage/pageSize/description/questionType</code>；GET 方式返回 405，空/错格式参数返回 <code>PARAM_FORMAT_ERROR</code>。前端如按文档字段调用需核对参数名，列为接口字段一致性待确认。</td></tr>
+  </table>
+  <div class="note amber"><b>核验结论：</b>路由与页面<b>可访问</b>，问卷管理核心接口（模板列表）<b>数据与字段正常</b>，可支持 12/23 第②场 demo。遗留两点：① SPA 路由返回 200 不等于页面字段齐全，需进入页面人工核对“新增问卷→选题→保存→查询”各环节字段；② <code>/recordProblem/all</code> 的参数名与需求文档字段命名不一致，作为接口一致性问题记入问题单（见 TEST-DOC-01）。</div>
+</section>
+
+<section id="s3">
+  <h2>三、模块演示记录（测试视角核对）</h2>
+  <p class="sub">12/22 评审 10 个模块：橙色 5 个“系统有页面可现场 demo”，灰色 5 个“系统无界面，对着需求文档逐条讲”。测试对可 demo 模块按现场现象核对验收口径，对无界面模块按文档核对可测性。</p>
+  <table>
+    <tr><th style="width:12%">模块</th><th style="width:22%">名称 / 用例</th><th style="width:11%">讲法</th><th style="width:27%">核对要点（依据用例规约）</th><th style="width:28%">现场/文档核对结果</th></tr>
+    <tr><td class="id">SYS-01</td><td>用户管理<br>UC-SYS-01</td><td><span class="tag t-demo">可 demo</span></td><td>列表含账号/姓名/角色/状态；新增校验账号唯一与必填；停用/重置密码/删除；按姓名角色状态筛选</td><td>核对账号唯一性、必填项拦截、删除关联用户提示三项验收口径——文档均只写“提示错误”，未给判定标准（见 TEST-SYS-01）。</td></tr>
+    <tr><td class="id">SYS-02</td><td>角色管理<br>UC-SYS-02</td><td><span class="tag t-doc">对文档讲</span></td><td>新建角色填名称/编码/说明，勾选菜单与操作权限；权限即时生效；删除未引用角色</td><td>系统无界面，按文档念 4.1.2 原文。验收口径“即时生效”未定义是否需重新登录（见 TEST-SYS-02）。</td></tr>
+    <tr><td class="id">SYS-03</td><td>菜单管理<br>UC-SYS-03</td><td><span class="tag t-doc">对文档讲</span></td><td>树形菜单；名称/图标/路由/排序/上级菜单；拖拽排序；按钮级权限；路由冲突与循环引用报错</td><td>按文档念 4.1.3。循环引用多级检测、拖拽排序持久化判定未定义（见 TEST-SYS-03）。</td></tr>
+    <tr><td class="id">SYS-04</td><td>字典管理<br>UC-SYS-04</td><td><span class="tag t-doc">对文档讲</span></td><td>字典类型列表（病种/随访方式/随访状态）；标签/键值/排序/状态；启用停用；同类型键值重复报错</td><td>按文档念 4.1.4。键值唯一范围、停用字典被历史引用处理未定义（见 TEST-SYS-04）。</td></tr>
+    <tr><td class="id">SYS-05</td><td>日志管理<br>UC-SYS-05</td><td><span class="tag t-doc">对文档讲</span></td><td>时间倒序展示操作人/模块/操作类型/IP/时间/结果；筛选+详情；导出；清理超期日志</td><td>按文档念 4.1.5。发现编号冲突：4.1.5 同时对应“日志管理”与“参数配置 FR-1.5”（见 TEST-SYS-05，重点）。</td></tr>
+    <tr><td class="id">ORG-01</td><td>医院管理<br>UC-ORG-01</td><td><span class="tag t-demo">可 demo</span></td><td>展示名称/等级/地址/联系方式/logo；编辑保存；上传 logo 与资质图片；必填缺失提示</td><td>现场核对必填字段清单、图片格式/大小限制——文档未列明（见 TEST-ORG-01）。</td></tr>
+    <tr><td class="id">ORG-02</td><td>科室管理<br>UC-ORG-02</td><td><span class="tag t-demo">可 demo</span></td><td>列表名称/编码/负责人/状态；新增填名称/编码/简介/负责人；按名称查询；启用停用；编码重复报错</td><td>现场核对负责人取值范围、停用科室下已有数据的处理——文档未定义（见 TEST-ORG-02）。</td></tr>
+    <tr><td class="id">ORG-03</td><td>医护基本信息管理<br>UC-ORG-03</td><td><span class="tag t-demo">可 demo</span></td><td>列表工号/姓名/职称/科室/角色；新增填工号/姓名/职称/专业方向/科室/联系方式；生成登录账号；批量导入；工号重复报错</td><td>现场核对“生成登录账号”规则、批量导入失败处理、联系方式脱敏口径——均未定义（见 TEST-ORG-03，重点）。</td></tr>
+    <tr><td class="id">ORG-04</td><td>医护二维码<br>UC-ORG-04</td><td><span class="tag t-doc">对文档讲</span></td><td>专属二维码含人员标识与有效期；下载打印/刷新重置；重置旧码失效；信息不完整提示；防篡改签名</td><td>按文档念 4.2.4。有效期时长、防篡改验证、信息完整判定字段未定义（见 TEST-ORG-04）。</td></tr>
+    <tr><td class="id">ORG-05</td><td>患者列表查看<br>UC-ORG-05</td><td><span class="tag t-demo">可 demo</span></td><td>展示姓名/病种/手术日期/当前随访节点/随访状态；按姓名病种状态筛选；点击详情；逾期未随访醒目标记；空状态提示</td><td>现场核对“逾期”阈值、随访节点取值、越权查看防护——文档未定义（见 TEST-ORG-05，重点）。</td></tr>
+  </table>
+</section>
+
+<section id="s4">
+  <h2>四、测试视角需求问题单（核心产出）</h2>
+  <p class="sub">逐模块从可测性、验收标准、异常场景、数据准备四个维度提问，每条给出编号、依据（需求章节/用例）与问题。结论口径：通过 / 需修改 / 待确认。</p>
+
+  <h3>4.1 SYS 系统管理域（5 项）</h3>
+  <table>
+    <tr><th style="width:12%">编号</th><th style="width:12%">模块</th><th style="width:44%">问题（测试视角）</th><th style="width:20%">依据</th><th style="width:12%">结论</th></tr>
+    <tr><td class="id">TEST-SYS-01</td><td>SYS-01 用户管理</td><td>异常 E1“必填项为空、账号已存在系统提示错误”未给出手机号格式（长度/号段/是否允许 +86）、账号与姓名长度边界；异常 E2“存在关联数据”未定义关联哪些表、如何判定。缺少可判定的验收标准，无法编写判定用例。</td><td>4.1.1 基本流第 4 步、异常流 E1/E2</td><td class="warn">需修改</td></tr>
+    <tr><td class="id">TEST-SYS-01b</td><td>SYS-01 用户管理</td><td>“创建账户并初始化默认密码”未说明默认值、密码强度与是否强制首次登录修改；该功能直接影响登录验收，需明确。</td><td>4.1.1 基本流第 5 步</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">TEST-SYS-02</td><td>SYS-02 角色管理</td><td>A1“修改权限即时生效”未定义粒度：是立即生效还是需重新登录？已在线用户的会话如何处理？权限缓存刷新机制是什么？验收时点无法界定。</td><td>4.1.2 备选流 A1</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">TEST-SYS-03</td><td>SYS-03 菜单管理</td><td>异常 E1“上级菜单形成循环引用系统提示错误”未说明多级间接循环（A→B→C→A）能否识别；A1 拖拽排序的持久化判定（刷新后是否保留顺序）未定义。</td><td>4.1.3 备选流 A1、异常流 E1</td><td class="warn">需修改</td></tr>
+    <tr><td class="id">TEST-SYS-04</td><td>SYS-04 字典管理</td><td>异常 E1“同一字典类型下键值重复”需确认唯一范围是“同类型内”还是“全局”；被停用字典项若已被历史数据引用，列表展示与引用校验如何处理未定义。</td><td>4.1.4 备选流 A1、异常流 E1</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">TEST-SYS-05</td><td>SYS-05 日志管理</td><td><b>编号歧义：</b>文档 4.1.5 同时出现“日志管理（UC-SYS-05）”与“参数配置（FR-1.5）”，两个不同功能共用章节号 4.1.5，评审与用例编号会冲突。另“保留期”时长、清理是自动还是手动、导出格式与大数据量性能均未定义。</td><td>4.1.5 与 4.1.5（FR-1.5）重复</td><td class="warn">需修改（重点）</td></tr>
+  </table>
+
+  <h3>4.2 FR-1.5 参数配置（无界面，评审范围内）</h3>
+  <table>
+    <tr><th style="width:12%">编号</th><th style="width:12%">模块</th><th style="width:44%">问题（测试视角）</th><th style="width:20%">依据</th><th style="width:12%">结论</th></tr>
+    <tr><td class="id">TEST-BF-008</td><td>FR-1.5 参数配置</td><td>异常流“输入非正整数或超出合理范围系统拒绝”中“合理范围”的上下限未给出（1~？次），默认 5 次的业务依据未说明；“配置变更日志”在何处查看、是否与 SYS-05 日志管理打通未定义，缺少验收口径。</td><td>表 4-10 UC-BF-008 异常流/业务规则</td><td class="warn">待确认</td></tr>
+  </table>
+
+  <h3>4.3 ORG 组织管理域（5 项）</h3>
+  <table>
+    <tr><th style="width:12%">编号</th><th style="width:12%">模块</th><th style="width:44%">问题（测试视角）</th><th style="width:20%">依据</th><th style="width:12%">结论</th></tr>
+    <tr><td class="id">TEST-ORG-01</td><td>ORG-01 医院管理</td><td>异常 E1“必填信息缺失”未列出哪些字段必填（名称/等级/地址/联系方式是否全部必填）；A1 上传 logo 与资质图片的格式、大小、数量限制未定义，无法准备测试数据与判定失败场景。</td><td>4.2.1 基本流/备选流 A1/异常流 E1</td><td class="warn">需修改</td></tr>
+    <tr><td class="id">TEST-ORG-02</td><td>ORG-02 科室管理</td><td>新增时“负责人”字段的取值来源未定义（是否限定为在职医护、能否为空）；科室编码规则未给出；停用已有医护/患者的科室时系统行为未定义。</td><td>4.2.2 基本流第 3 步、备选流 A2</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">TEST-ORG-03</td><td>ORG-03 医护基本信息</td><td>“提交后保存并生成对应登录账号”未定义账号命名规则、初始密码与通知方式；A1 批量导入缺少模板字段、失败回滚与部分成功处理规则；联系方式是否脱敏与 ORG-06 的“敏感信息脱敏加密”口径不一致。</td><td>4.2.3 基本流第 4 步、备选流 A1；对照 4.2.6 特殊需求</td><td class="warn">需修改（重点）</td></tr>
+    <tr><td class="id">TEST-ORG-04</td><td>ORG-04 医护二维码</td><td>二维码“有效期”具体时长未定义；特殊需求“防篡改签名”的验证方式与篡改后系统行为未说明；前置条件“个人信息完整”的判定字段清单未列出，无法构造异常数据。</td><td>4.2.4 基本流第 2 步、异常流 E1、特殊需求</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">TEST-ORG-05</td><td>ORG-05 患者列表</td><td>A1“逾期未随访患者醒目标记”未定义逾期阈值（超过计划日期几天算逾期）；“当前随访节点”取值来源与展示规则未说明；前置“完成患者绑定”下的数据权限（只能看本人名下患者）缺少越权验证口径。</td><td>4.2.5 基本流第 2 步、备选流 A1、前置条件</td><td class="warn">需修改（重点）</td></tr>
+  </table>
+  <div class="note blue"><b>小计：</b>SYS 域 6 条 + FR-1.5 参数配置 1 条 + ORG 域 5 条，测试视角共 <b>12 条</b>问题；其中“需修改”6 条、“待确认”6 条，标为重点 3 条（TEST-SYS-05 / TEST-ORG-03 / TEST-ORG-05）。连同第五章多视角 3 条，本场合计 15 条。</div>
+</section>
+
+<section id="s5">
+  <h2>五、多视角需求问题清单（测试牵头汇总）</h2>
+  <p class="sub">按老师要求，测试角色除本视角外，另补一条产品视角与一条开发视角问题；并汇总三方问题单，形成本场问题清单供会后融入《需求说明（完善版）》。</p>
+  <table>
+    <tr><th style="width:12%">编号</th><th style="width:12%">视角</th><th style="width:50%">问题</th><th style="width:26%">依据 / 归属</th></tr>
+    <tr><td class="id">MULTI-PROD-01</td><td>产品视角（补）</td><td>ORG-05 患者列表“病种”字段与 ORG-06 患者基本信息、SYS-04 字典管理中的“病种”字典项取值口径是否一致？前端展示用字典标签还是原始值，需产品确认展示规则。</td><td>4.2.5 / 4.2.6 / 4.1.4 交叉字段；产品作答</td></tr>
+    <tr><td class="id">MULTI-DEV-01</td><td>开发视角（补）</td><td>SYS-01 停用用户、SYS-02 角色引用、ORG-03 生成账号三者与用户表的数据关联未建模：停用用户是否影响其角色与医护档案？级联关系是逻辑删除还是状态标记？需开发给出实现约束。</td><td>4.1.1 / 4.1.2 / 4.2.3 数据关联；开发作答</td></tr>
+    <tr><td class="id">MULTI-TEST-01</td><td>测试视角（汇总）</td><td>2.2 节“原表未体现 12 项”的口径如何落到本场？SYS-01/02/03/05、ORG-01 属未体现模块，无界面又无验收标准，测试如何验证？需明确按文档需求验证的判定基准。</td><td>进度说明 §一 / 三天计划复核结论</td></tr>
+  </table>
+  <div class="note violet"><b>三方问题单归档：</b>产品《需求说明卡》《模块演示记录》见第三章；开发《开发视角需求问题单》核心为 MULTI-DEV-01 所述数据建模与接口约束；测试《测试视角需求问题单》见第四章。三方问题单均交测试（本角色）汇总，已融入第六章完善版需求，待确认项进入第七章回执。</div>
+</section>
+
+<section id="s6">
+  <h2>六、需求说明（完善版·基础域）</h2>
+  <p class="sub">依据评审结论，对 10 个模块的需求细节作补充与明确，标注【新增/修订】部分，作为 12/23 演示回执与后续用例编写的需求基线。仅补充材料中有依据的内容，不确定项统一进第七章待确认。</p>
+  <table>
+    <tr><th style="width:12%">模块</th><th style="width:44%">完善后需求要点</th><th style="width:30%">对应问题单 / 处理</th><th style="width:14%">状态</th></tr>
+    <tr><td class="id">SYS-01</td><td>用户列表字段：账号、姓名、角色、状态；新增必填：账号、姓名、手机号、所属科室、角色。【修订】手机号格式、账号/姓名长度上限须在下一步由产品给定校验规则（TEST-SYS-01）。【新增】默认密码规则与首次登录策略待定（TEST-SYS-01b）。</td><td>TEST-SYS-01 / 01b</td><td class="warn">部分待定</td></tr>
+    <tr><td class="id">SYS-02</td><td>角色字段：名称、编码、说明 + 菜单/操作权限映射。【新增】权限修改后的生效时点与在线用户会话处理需在回执中明确。</td><td>TEST-SYS-02</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">SYS-03</td><td>菜单字段：名称、图标、路由、排序、上级菜单；支持拖拽排序与按钮级权限。【新增】循环引用检测须覆盖多级间接；排序结果须持久化。</td><td>TEST-SYS-03</td><td class="warn">部分待定</td></tr>
+    <tr><td class="id">SYS-04</td><td>字典类型：病种、随访方式、随访状态等；字典项字段：标签、键值、排序、状态。【修订】键值唯一范围明确为“同一字典类型内唯一”。</td><td>TEST-SYS-04</td><td class="ok">已修订</td></tr>
+    <tr><td class="id">SYS-05</td><td>日志字段：操作人、模块、操作类型、IP、时间、结果；支持筛选、详情、导出、清理。【修订】章节号冲突需由文档维护方更正（4.1.5 重复），用例编号统一以 UC-SYS-05 为准。</td><td>TEST-SYS-05</td><td class="warn">需文档修订</td></tr>
+    <tr><td class="id">FR-1.5</td><td>随访次数默认 5 次，设置后影响后续出院登记；已生成随访记录不随配置变更增删。【新增】合理取值范围与配置变更日志查看入口待明确。</td><td>TEST-BF-008</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">ORG-01</td><td>医院信息字段：名称、等级、地址、联系方式、logo；支持 logo 与资质图片上传。【修订】必填字段清单与图片格式/大小限制待产品给定。</td><td>TEST-ORG-01</td><td class="warn">部分待定</td></tr>
+    <tr><td class="id">ORG-02</td><td>科室字段：名称、编码、简介、负责人、状态。【新增】负责人须为在职医护；停用含在院患者的科室须给出处理规则。</td><td>TEST-ORG-02</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">ORG-03</td><td>医护字段：工号、姓名、职称、专业方向、所属科室、联系方式；保存后生成登录账号；支持批量导入。【修订】账号规则与导入失败处理待定；【新增】联系方式脱敏口径须与 ORG-06 统一。</td><td>TEST-ORG-03</td><td class="warn">部分待定</td></tr>
+    <tr><td class="id">ORG-04</td><td>二维码含人员标识与有效期，支持下载/打印/重置，重置后旧码失效，须含防篡改签名。【新增】有效期时长、签名验证方式、信息完整字段清单待明确。</td><td>TEST-ORG-04</td><td class="warn">待确认</td></tr>
+    <tr><td class="id">ORG-05</td><td>患者列表字段：姓名、病种、手术日期、当前随访节点、随访状态；支持筛选与详情，逾期未随访醒目标记。【修订】逾期阈值与随访节点取值来源待明确；【新增】仅可见本人名下患者，须验证越权防护。</td><td>TEST-ORG-05</td><td class="warn">部分待定</td></tr>
+  </table>
+</section>
+
+<section id="s7">
+  <h2>七、待确认项回执（次日 12/23 演示时确认）</h2>
+  <p class="sub">按协作闭环，本场待确认项在次日（12/23 第②场）演示时向产品/开发回执确认，形成闭环记录。</p>
+  <table>
+    <tr><th style="width:12%">编号</th><th style="width:30%">待确认内容</th><th style="width:12%">责任方</th><th style="width:12%">回执时点</th><th style="width:34%">回执结论（次日填）</th></tr>
+    <tr><td class="id">TC-01</td><td>文档 4.1.5 章节号重复（日志管理 / 参数配置）的更正</td><td>文档维护方</td><td>12/23</td><td class="small">待填：是否已更正 / 新章节号</td></tr>
+    <tr><td class="id">TC-02</td><td>用户手机号格式、账号/姓名长度边界、默认密码规则</td><td>产品</td><td>12/23</td><td class="small">待填：具体规则</td></tr>
+    <tr><td class="id">TC-03</td><td>角色权限“即时生效”是否需重新登录、会话处理方式</td><td>开发</td><td>12/23</td><td class="small">待填：生效机制</td></tr>
+    <tr><td class="id">TC-04</td><td>随访次数合理范围上下限、配置变更日志入口</td><td>产品/开发</td><td>12/23</td><td class="small">待填：范围与入口</td></tr>
+    <tr><td class="id">TC-05</td><td>ORG-03 生成账号规则、批量导入失败处理、联系方式脱敏口径统一</td><td>产品/开发</td><td>12/23</td><td class="small">待填：规则与口径</td></tr>
+    <tr><td class="id">TC-06</td><td>ORG-05 逾期判定阈值、随访节点取值、患者列表越权防护</td><td>产品/开发</td><td>12/23</td><td class="small">待填：阈值与校验方式</td></tr>
+    <tr><td class="id">TC-07</td><td>问卷题目接口 /recordProblem/all 参数名与需求字段一致性</td><td>开发</td><td>12/23</td><td class="small">待填：接口字段对照</td></tr>
+  </table>
+</section>
+
+<section id="s8">
+  <h2>八、当天过程记录与归档</h2>
+  <p class="sub">记录 12/22 全天评审活动过程，作为阶段总结依据；随阶段归档到本组文件夹（students/239970243-赵泽宇/）。</p>
+  <table>
+    <tr><th style="width:14%">时段</th><th style="width:20%">环节</th><th style="width:40%">过程记录</th><th style="width:26%">产出</th></tr>
+    <tr><td>上午（09:00–12:00）</td><td>产品 demo + 三方提问</td><td>核验 /bussiness/paper 路由与问卷接口；对 5 个可 demo 模块现场核对验收口径，对 5 个无界面模块按文档逐条评审；测试从可测性角度提问并记录歧义。</td><td>路由核验记录（二）、模块演示记录（三）、测试视角问题单（四）</td></tr>
+    <tr><td>下午（14:00–17:00）</td><td>问题决议 + 需求完善</td><td>汇总三方问题单，标注“通过/需修改/待确认”；将可判定结论融入完善版需求，待确认项形成回执清单，供次日回执。</td><td>多视角问题清单（五）、完善版·基础域（六）、待确认回执（七）</td></tr>
+    <tr><td>全天</td><td>归档</td><td>本过程文档统一归档到学生目录，纳入第②阶段（需求评审）产出，与需求说明、问题清单共同构成阶段总结依据。</td><td>本 HTML 过程文档</td></tr>
+  </table>
+  <div class="note green"><b>闭环说明：</b>产品讲解 → 开发/测试提问 → 结论（通过 / 需修改 / 待确认）→ 完善版基础域需求 → 待确认项次日回执，形成完整评审闭环。本文件术语（需求说明卡 / 需求问题单 / 需求说明完善版 / 过程记录 / 待确认项回执）与《01-过程文件说明》《03-三天工作计划》《04-三角色导入脚本》保持一致。</div>
+  <div class="note amber"><b>说明：</b>本文档为测试角色 12/22 当天的评审产出，仅基于需求文档与部署系统可核实的信息成文；待确认项（TC-01~07）须在 12/23 演示时经产品/开发确认后回填，未确认前不作为最终测试基线。本文件不含具体测试用例表内容。</div>
+</section>
+
+</main>
+</body>
+</html>
